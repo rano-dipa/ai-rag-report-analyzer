@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cyber Ireland Agent</title>
+
+<style>
+body{
+  font-family: system-ui, sans-serif;
+  background:#f4f6fb;
+  margin:0;
+}
+
+.container{
+  max-width:820px;
+  margin:60px auto;
+  background:white;
+  padding:28px;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+h1{text-align:center;margin-bottom:10px}
+p.lead{text-align:center;color:#666}
+
+textarea{
+  width:100%;
+  min-height:100px;
+  padding:12px;
+  font-size:15px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  resize:vertical;
+}
+
+.controls{
+  margin-top:12px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+button{
+  background:#2c7be5;
+  color:white;
+  border:none;
+  padding:10px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button.secondary{
+  background:#eee;
+  color:#333;
+}
+
+.answer{
+  margin-top:20px;
+  padding:16px;
+  background:#f7f9ff;
+  border:1px solid #e5e9ff;
+  border-radius:8px;
+  white-space:pre-wrap;
+}
+
+.source{
+  margin-top:8px;
+  color:#666;
+  font-size:13px;
+}
+
+.trace{
+  margin-top:12px;
+  padding:12px;
+  background:#111827;
+  color:#e5e7eb;
+  border-radius:6px;
+  font-family:monospace;
+  font-size:13px;
+  display:none;
+  white-space:pre-wrap;
+}
+
+.spinner{
+  width:18px;
+  height:18px;
+  border:3px solid rgba(0,0,0,0.1);
+  border-top:3px solid #2c7be5;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Cyber Ireland Agent</h1>
+<p class="lead">Ask questions about the Cyber Ireland 2022 Report</p>
+
+<textarea id="query" placeholder="Example: What is the total number of jobs reported?"></textarea>
+
+<div class="controls">
+<button onclick="sendQuery()">Ask</button>
+<button class="secondary" onclick="clearAll()">Clear</button>
+<div id="spinner" class="spinner" style="display:none"></div>
+</div>
+
+<div id="resultSection" style="display:none">
+
+<h3>Answer</h3>
+<div id="answer" class="answer"></div>
+
+<div id="source" class="source"></div>
+
+<div style="margin-top:10px">
+<button id="traceBtn" class="secondary" onclick="toggleTrace()" style="display:none">
+Show Agent Trace
+</button>
+</div>
+
+<div id="trace" class="trace"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000/query";
+
+function clearAll(){
+  document.getElementById("query").value="";
+  document.getElementById("resultSection").style.display="none";
+  document.getElementById("answer").innerText="";
+  document.getElementById("source").innerText="";
+  document.getElementById("trace").innerText="";
+  document.getElementById("trace").style.display="none";
+  document.getElementById("traceBtn").style.display="none";
+}
+
+function toggleTrace(){
+
+  const trace=document.getElementById("trace");
+
+  if(trace.style.display==="none"){
+    trace.style.display="block";
+  }else{
+    trace.style.display="none";
+  }
+}
+
+async function sendQuery(){
+
+  const query=document.getElementById("query").value.trim();
+
+  if(!query){
+    alert("Please enter a question");
+    return;
+  }
+
+  const spinner=document.getElementById("spinner");
+  spinner.style.display="inline-block";
+
+  try{
+
+    const res = await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({query})
+    });
+
+    if(!res.ok){
+      throw new Error("Server returned "+res.status);
+    }
+
+    const data = await res.json();
+
+    document.getElementById("resultSection").style.display="block";
+
+    document.getElementById("answer").innerText =
+      data.answer || "No answer generated";
+
+    document.getElementById("source").innerText =
+      data.source ? "Source: "+data.source : "";
+
+    if(data.trace){
+      document.getElementById("traceBtn").style.display="inline-block";
+      document.getElementById("trace").innerText=data.trace;
+    }
+
+  }catch(e){
+
+    document.getElementById("resultSection").style.display="block";
+    document.getElementById("answer").innerText =
+      "Error contacting backend: "+e.message;
+
+  }finally{
+    spinner.style.display="none";
+  }
+
+}
+
+</script>
+
+</body>
+</html>

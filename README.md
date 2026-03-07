@@ -60,7 +60,7 @@ Create a `.env` file in the project root.
 
 Example:
 
-    GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 
 If the hardcoded key already present in the code works, no change is
 required. Otherwise generate your own Gemini API key.
@@ -84,11 +84,8 @@ The ETL pipeline performs:
 
 Example output:
 
-    ========== ETL SUMMARY ==========
-    Pages processed: 39
-    Tables processed: 30
-    Chunks indexed: ~240
-    Vector database created successfully
+========== ETL SUMMARY ========== Pages processed: 39 Tables processed:
+30 Chunks indexed: \~240 Vector database created successfully
 
 ------------------------------------------------------------------------
 
@@ -100,7 +97,7 @@ uvicorn app.main:app --reload
 
 Server runs at:
 
-    http://127.0.0.1:8000
+http://127.0.0.1:8000
 
 ------------------------------------------------------------------------
 
@@ -108,7 +105,7 @@ Server runs at:
 
 Open:
 
-    frontend/index.html
+frontend/index.html
 
 Enter queries in the UI to interact with the agent.
 
@@ -120,11 +117,12 @@ Enter queries in the UI to interact with the agent.
 
 Query:
 
-    How many cyber security professionals work in Ireland?
+How many cyber security professionals work in Ireland?
 
 Answer:
 
-    There are 7,351 cyber security professionals working across Ireland's cyber security sector (Page 17).
+There are 7,351 cyber security professionals working across Ireland's
+cyber security sector (Page 17).
 
 ------------------------------------------------------------------------
 
@@ -132,11 +130,11 @@ Answer:
 
 Query:
 
-    How many cyber security offices are located in Dublin?
+How many cyber security offices are located in Dublin?
 
 Answer:
 
-    There are 397 cyber security offices located in Dublin (Page 15).
+There are 397 cyber security offices located in Dublin (Page 15).
 
 ------------------------------------------------------------------------
 
@@ -144,7 +142,7 @@ Answer:
 
 Query:
 
-    What CAGR is required to grow from 8086 jobs in 2022 to 17000 by 2030?
+What CAGR is required to grow from 8086 jobs in 2022 to 17000 by 2030?
 
 Generated Python code:
 
@@ -157,44 +155,76 @@ result = (target / baseline) ** (1 / years) - 1
 
 Final answer:
 
-    To reach 17,000 jobs by 2030 from a base of 8,086 in 2022, a compound annual growth rate of approximately 9.73% is required.
+To reach 17,000 jobs by 2030 from a base of 8,086 in 2022, a compound
+annual growth rate of approximately 9.73% is required.
 
 ------------------------------------------------------------------------
 
 # Project Directory Structure
 
-    patronus-agent
-    │
-    ├── app
-    │   ├── agent
-    │   │   ├── controller.py
-    │   │   ├── graph.py
-    │   │   ├── nodes.py
-    │   │   └── tools.py
-    │   │
-    │   ├── llm
-    │   │   └── gemini_llm.py
-    │   │
-    │   ├── tools
-    │   │   └── python_executor.py
-    │   │
-    │   ├── retriever.py
-    │   └── main.py
-    │
-    ├── etl
-    │   ├── build_index.py
-    │   └── pdf_parser.py
-    │
-    ├── data
-    │   └── State-of-the-Cyber-Security-Sector-in-Ireland-2022-Report.pdf
-    │
-    ├── frontend
-    │   └── index.html
-    │
-    ├── vector_db
-    ├── logs
-    ├── requirements.txt
-    └── README.md
+patronus-agent
+
+│
+
+├── app
+
+│ ├── agent
+
+│ │ ├── controller.py
+
+│ │ ├── graph.py
+
+│ │ ├── nodes.py
+
+│ │ └── tools.py
+
+│ │
+
+│ ├── llm
+
+│ │ └── gemini_llm.py
+
+│ │
+
+│ ├── tools
+
+│ │ └── python_executor.py
+
+│ │
+
+│ ├── retriever.py
+
+│ └── main.py
+
+│
+
+├── etl
+
+│ ├── build_index.py
+
+│ └── pdf_parser.py
+
+│
+
+├── data
+
+│ └── State-of-the-Cyber-Security-Sector-in-Ireland-2022-Report.pdf
+
+│
+
+├── frontend
+
+│ └── index.html
+
+│
+
+├── vector_db
+
+├── logs
+
+├── requirements.txt
+
+└── README.md
 
 ------------------------------------------------------------------------
 
@@ -219,8 +249,8 @@ RecursiveCharacterTextSplitter
 
 Configuration:
 
-    chunk_size = 1200
-    chunk_overlap = 250
+chunk_size = 1200\
+chunk_overlap = 250
 
 ### Why this configuration
 
@@ -249,7 +279,8 @@ schemas, each table row is converted into natural language style text.
 
 Example representation:
 
-    Region: Dublin | Offices: 397 | Dedicated Firms: 100 | Diversified Firms: 297
+Region: Dublin \| Offices: 397 \| Dedicated Firms: 100 \| Diversified
+Firms: 297
 
 Advantages:
 
@@ -267,7 +298,7 @@ SentenceTransformer
 
 Model used:
 
-    all-MiniLM-L6-v2
+all-MiniLM-L6-v2
 
 These embeddings capture semantic meaning of document chunks.
 
@@ -279,7 +310,7 @@ Embeddings are stored using ChromaDB.
 
 Collection:
 
-    cyber_report
+cyber_report
 
 This allows efficient similarity search during retrieval.
 
@@ -289,15 +320,15 @@ This allows efficient similarity search during retrieval.
 
 System pipeline:
 
-    User Query
-        ↓
-    Retriever
-        ↓
-    Reasoning Node
-        ↓
-    Python Tool (if required)
-        ↓
-    Final Answer
+User Query\
+↓\
+Retriever\
+↓\
+Reasoning Node\
+↓\
+Python Tool (if required)\
+↓\
+Final Answer
 
 ------------------------------------------------------------------------
 
@@ -313,7 +344,7 @@ A planning prompt asks the LLM to choose between:
 
 The LLM returns a JSON decision such as:
 
-    {"action":"retrieval"}
+{"action":"retrieval"}
 
 Depending on the result:
 
@@ -375,19 +406,90 @@ more robust and simplified the ETL pipeline.
 
 ------------------------------------------------------------------------
 
-# Logging
+# Execution Logs / Agent Trace
 
-LLM traces are stored in:
+The agent's reasoning steps are logged in:
 
-    logs/llm_trace.jsonl
+logs/llm_trace.jsonl
 
-These logs record:
+Each entry records:
 
--   prompts
--   generated code
--   answers
+-   user query
+-   retrieved context
+-   LLM output
+-   execution stage
 
-They are useful for debugging and evaluation.
+Example trace entry:
+
+{ "stage": "reasoning", "query": "How many cyber security professionals
+work in Ireland?", "context": "...retrieved text...", "llm_output":
+"There are 7,351 cyber security professionals..." }
+
+These logs demonstrate the agent's internal reasoning process and tool
+usage.
+
+------------------------------------------------------------------------
+
+# Limitations
+
+While the current system performs well for the provided queries, several
+limitations remain.
+
+## Table Extraction Reliability
+
+PDF tables vary significantly in structure. The current approach
+converts table rows into text rather than enforcing strict schemas.
+
+Future improvements:
+
+-   use specialized PDF table parsers such as Camelot or Tabula
+-   apply schema inference for structured storage
+
+## Retrieval Accuracy
+
+The retrieval system relies on vector similarity using MiniLM
+embeddings.
+
+Limitations include:
+
+-   semantic drift for very short queries
+-   potential retrieval of partially relevant chunks
+
+Future improvements:
+
+-   hybrid search combining BM25 and embeddings
+-   reranking models
+
+## LLM Dependency
+
+The system relies on Gemini for reasoning and code generation.
+
+Future improvements:
+
+-   multi-model support
+-   fallback models
+
+## Limited Tooling
+
+The current agent only uses one external tool: Python execution for
+mathematical queries.
+
+Future improvements:
+
+-   structured table query tool
+-   analytics tools
+-   SQL querying over extracted tables
+
+## Scalability
+
+The current system is optimized for a single PDF report.
+
+For production deployment:
+
+-   support multiple document indexes
+-   deploy scalable vector databases (Pinecone / Weaviate)
+-   introduce caching layers
+-   add monitoring and observability tools
 
 ------------------------------------------------------------------------
 
@@ -400,7 +502,7 @@ AI tools were used during development for:
 -   suggesting prompt improvements
 
 However, the overall architecture and pipeline design were independently
-designed by me, including:
+designed by the developer, including:
 
 -   the RAG architecture
 -   ETL pipeline design

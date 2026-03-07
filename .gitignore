@@ -2,7 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-logs/
 vector_db/
 .DS_Store
 Thumbs.db
